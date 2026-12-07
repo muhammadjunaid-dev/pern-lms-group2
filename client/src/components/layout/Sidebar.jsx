@@ -1,16 +1,17 @@
-import { BookOpen, LayoutDashboard, PlusCircle, X } from 'lucide-react';
+import { BookOpen, FolderKanban, LayoutDashboard, PlusCircle, X } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 
 const STUDENT_LINKS = [
-  { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { to: '/courses', label: 'Course Catalog', icon: BookOpen },
+  { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, end: true },
+  { to: '/courses', label: 'Course Catalog', icon: BookOpen, end: false },
 ];
 
 const INSTRUCTOR_LINKS = [
-  { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { to: '/courses', label: 'Manage Courses', icon: BookOpen },
-  { to: '/courses/new', label: 'Create Course', icon: PlusCircle },
+  { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, end: true },
+  { to: '/instructor/courses', label: 'Manage Courses', icon: FolderKanban, end: true },
+  { to: '/instructor/courses/new', label: 'Create Course', icon: PlusCircle, end: true },
+  { to: '/courses', label: 'Course Catalog', icon: BookOpen, end: false },
 ];
 
 /**
@@ -56,6 +57,7 @@ function Sidebar({ isOpen = false, onClose }) {
               <NavLink
                 key={item.to}
                 to={item.to}
+                end={item.end}
                 onClick={onClose}
                 className={({ isActive }) =>
                   `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
