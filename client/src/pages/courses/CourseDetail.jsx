@@ -2,7 +2,6 @@ import {
   ArrowLeft,
   Calendar,
   CheckCircle2,
-  ClipboardList,
   Edit3,
   Loader2,
   User,
@@ -12,6 +11,7 @@ import { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
 import { useNavigate, useParams } from 'react-router-dom';
 import api from '../../api/axios';
+import AssignmentList from '../../components/assignments/AssignmentList';
 import CourseEditModal from '../../components/courses/CourseEditModal';
 import CourseStudentsModal from '../../components/courses/CourseStudentsModal';
 import DashboardLayout from '../../components/layout/DashboardLayout';
@@ -198,21 +198,13 @@ function CourseDetail() {
             enrolling={enrolling}
           />
 
-          {/* Placeholder section for Assignments (Phase 3) */}
-          <Card
-            title="Course Assignments & Grading"
-            subtitle="Coursework submissions and instructor grading will appear here."
-          >
-            <div className="rounded-lg border border-dashed border-slate-300 bg-slate-50 p-4">
-              <div className="flex items-center gap-2 text-sm font-semibold text-slate-900">
-                <ClipboardList className="h-4 w-4 text-indigo-600" />
-                <span>Assignments &amp; Submissions</span>
-              </div>
-              <p className="mt-1 text-xs text-slate-600">
-                Course assignments, student submissions, and instructor grading will be wired in the next milestone.
-              </p>
-            </div>
-          </Card>
+          <AssignmentList
+            courseId={course.id}
+            isOwner={isCourseOwner}
+            isEnrolled={Boolean(course.is_enrolled)}
+            onEnroll={handleEnroll}
+            enrolling={enrolling}
+          />
         </div>
       )}
 
