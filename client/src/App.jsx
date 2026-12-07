@@ -1,26 +1,74 @@
-import { CheckCircle2, GraduationCap } from 'lucide-react';
+import { useState } from 'react';
 import { Toaster } from 'react-hot-toast';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import Navbar from './components/layout/Navbar';
+import ProtectedRoute from './components/layout/ProtectedRoute';
+import Sidebar from './components/layout/Sidebar';
+import Badge from './components/ui/Badge';
+import Card from './components/ui/Card';
+import { AuthProvider, useAuth } from './context/AuthContext';
+import Login from './pages/auth/Login';
+import Register from './pages/auth/Register';
+
+function DashboardPlaceholder() {
+  const { user } = useAuth();
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  return (
+    <div className="min-h-screen bg-slate-50 flex flex-col">
+      <Navbar onMenuToggle={() => setSidebarOpen((prev) => !prev)} />
+      <div className="flex flex-1">
+        <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
+        <main className="flex-1 p-6">
+          <div className="mx-auto max-w-4xl">
+            <Card
+              title={`Welcome, ${user?.name || 'User'}`}
+              subtitle="Your session is active and authenticated."
+              headerAction={
+                <Badge
+                  variant={user?.role === 'instructor' ? 'primary' : 'success'}
+                  className="capitalize"
+                >
+                  {user?.role}
+                </Badge>
+              }
+            >
+              <p className="text-sm text-slate-600">
+                You are signed in as a{' '}
+                <span className="font-semibold text-slate-900 capitalize">
+                  {user?.role}
+                </span>
+                . Role-based dashboards and course modules will appear here in Phase 2 and Phase 3.
+              </p>
+            </Card>
+          </div>
+        </main>
+      </div>
+    </div>
+  );
+}
 
 function App() {
   return (
-    <div className="min-h-screen bg-slate-50 flex items-center justify-center p-6">
-      <Toaster position="top-right" />
-      <div className="max-w-md w-full bg-white border border-slate-200 rounded-xl shadow-sm p-8 text-center">
-        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-600 text-white">
-          <GraduationCap className="h-6 w-6" />
-        </div>
-        <h1 className="text-2xl font-bold text-slate-900">
-          PERN LMS Group 2 — Ready
-        </h1>
-        <p className="mt-2 text-sm text-slate-600">
-          React, Vite, and Tailwind CSS foundation initialized successfully.
-        </p>
-        <div className="mt-5 inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-600 border border-emerald-200">
-          <CheckCircle2 className="h-4 w-4" />
-          <span>Task 1.1 &amp; 1.2 Setup Complete</span>
-        </div>
-      </div>
-    </div>
+    <AuthProvider>
+      <BrowserRouter>
+        <Toaster position="top-right" />
+        <Routes>
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route
+            path="/dashboard"
+            element={
+              <ProtectedRoute>
+                <DashboardPlaceholder />
+              </ProtectedRoute>
+            }
+          />
+          <Route path="/" element={<Navigate to="/dashboard" replace />} />
+          <Route path="*" element={<Navigate to="/dashboard" replace />} />
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
   );
 }
 
