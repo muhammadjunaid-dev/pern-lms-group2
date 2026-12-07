@@ -1,6 +1,5 @@
 import {
   ArrowLeft,
-  BookOpen,
   Calendar,
   CheckCircle2,
   ClipboardList,
@@ -16,6 +15,7 @@ import api from '../../api/axios';
 import CourseEditModal from '../../components/courses/CourseEditModal';
 import CourseStudentsModal from '../../components/courses/CourseStudentsModal';
 import DashboardLayout from '../../components/layout/DashboardLayout';
+import LessonList from '../../components/lessons/LessonList';
 import Badge from '../../components/ui/Badge';
 import Button from '../../components/ui/Button';
 import Card from '../../components/ui/Card';
@@ -190,30 +190,27 @@ function CourseDetail() {
             </div>
           </Card>
 
-          {/* Placeholder section for Phase 2.4 & Phase 3 */}
+          <LessonList
+            courseId={course.id}
+            isOwner={isCourseOwner}
+            isEnrolled={Boolean(course.is_enrolled)}
+            onEnroll={handleEnroll}
+            enrolling={enrolling}
+          />
+
+          {/* Placeholder section for Assignments (Phase 3) */}
           <Card
-            title="Course Lessons & Assignments"
-            subtitle="Interactive lessons, resources, and coursework modules will appear here."
+            title="Course Assignments & Grading"
+            subtitle="Coursework submissions and instructor grading will appear here."
           >
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div className="rounded-lg border border-dashed border-slate-300 bg-slate-50 p-4">
-                <div className="flex items-center gap-2 text-sm font-semibold text-slate-900">
-                  <BookOpen className="h-4 w-4 text-indigo-600" />
-                  <span>Lessons &amp; Resources</span>
-                </div>
-                <p className="mt-1 text-xs text-slate-600">
-                  Ordered course lessons and completion tracking will be wired in the next milestone.
-                </p>
+            <div className="rounded-lg border border-dashed border-slate-300 bg-slate-50 p-4">
+              <div className="flex items-center gap-2 text-sm font-semibold text-slate-900">
+                <ClipboardList className="h-4 w-4 text-indigo-600" />
+                <span>Assignments &amp; Submissions</span>
               </div>
-              <div className="rounded-lg border border-dashed border-slate-300 bg-slate-50 p-4">
-                <div className="flex items-center gap-2 text-sm font-semibold text-slate-900">
-                  <ClipboardList className="h-4 w-4 text-indigo-600" />
-                  <span>Assignments &amp; Grading</span>
-                </div>
-                <p className="mt-1 text-xs text-slate-600">
-                  Course assignments, student submissions, and instructor grading will be wired in Phase 3.
-                </p>
-              </div>
+              <p className="mt-1 text-xs text-slate-600">
+                Course assignments, student submissions, and instructor grading will be wired in the next milestone.
+              </p>
             </div>
           </Card>
         </div>
