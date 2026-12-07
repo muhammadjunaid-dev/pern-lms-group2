@@ -1,0 +1,71 @@
+require('dotenv').config();
+
+const express = require('express');
+const cors = require('cors');
+const helmet = require('helmet');
+const pool = require('./config/db');
+const errorHandler = require('./middleware/errorMiddleware');
+
+const app = express();
+
+// Security HTTP headers
+app.use(
+  helmet({
+    frameguard: { action: 'deny' },
+  })
+);
+
+// Strict CORS configuration allowing only the configured frontend origin
+const allowedOrigin = process.env.CLIENT_URL || 'http://localhost:5173';
+app.use(
+  cors({
+    origin: allowedOrigin,
+    methods: ['GET', 'POST', 'PUT', 'DELETE'],
+    credentials: true,
+  })
+);
+
+// Parse incoming JSON payloads with a safe size limit
+app.use(express.json({ limit: '1mb' }));
+
+// Health check endpoint verifying both Express and PostgreSQL connectivity
+app.get('/api/health', async (req, res, next) => {
+  try {
+    const result = await pool.query('SELECT NOW() AS current_time');
+    return res.status(200).json({
+      success: true,
+      message: 'API and PostgreSQL database are healthy',
+      data: {
+        timestamp: result.rows[0].current_time,
+      },
+    });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+// Fallback handler for unmatched routes
+app.use((req, res) => {
+  res.status(404).json({
+    success: false,
+    message: 'Route not found',
+    data: null,
+  });
+});
+
+// Centralized error handler (must be registered last)
+app.use(errorHandler);
+
+const PORT = Number(process.env.PORT) || 5000;
+
+const onListen = () => {
+  console.log(`Server running on port ${PORT}`);
+};
+
+if (process.env.NODE_ENV === 'production') {
+  app.listen(PORT, onListen);
+} else {
+  app.listen(PORT, '127.0.0.1', onListen);
+}
+
+module.exports = app;
