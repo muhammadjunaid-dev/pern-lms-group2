@@ -20,11 +20,29 @@ app.use(
   })
 );
 
-// Strict CORS configuration allowing only the configured frontend origin
-const allowedOrigin = process.env.CLIENT_URL || 'http://localhost:5173';
+// Strict CORS configuration allowing configured frontend origin(s) and local Vite dev server
+const configuredOrigins = (process.env.CLIENT_URL || '')
+  .split(',')
+  .map((origin) => origin.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
+
+const allowedOrigins = Array.from(
+  new Set([...configuredOrigins, 'http://localhost:5173'])
+);
+
 app.use(
   cors({
-    origin: allowedOrigin,
+    origin: (origin, callback) => {
+      // Allow requests without an Origin header (e.g., health checks, curl, Thunder Client)
+      if (!origin) return callback(null, true);
+      const normalizedOrigin = origin.replace(/\/+$/, '');
+      if (allowedOrigins.includes(normalizedOrigin)) {
+        return callback(null, true);
+      }
+      const corsError = new Error('Not allowed by CORS');
+      corsError.statusCode = 403;
+      return callback(corsError);
+    },
     methods: ['GET', 'POST', 'PUT', 'DELETE'],
     credentials: true,
   })
