@@ -86,16 +86,18 @@ app.use((req, res) => {
 // Centralized error handler (must be registered last)
 app.use(errorHandler);
 
-const PORT = Number(process.env.PORT) || 5000;
+if (!process.env.VERCEL) {
+  const PORT = Number(process.env.PORT) || 5000;
 
-const onListen = () => {
-  console.log(`Server running on port ${PORT}`);
-};
+  const onListen = () => {
+    console.log(`Server running on port ${PORT}`);
+  };
 
-if (process.env.NODE_ENV === 'production') {
-  app.listen(PORT, onListen);
-} else {
-  app.listen(PORT, '127.0.0.1', onListen);
+  if (process.env.NODE_ENV === 'production') {
+    app.listen(PORT, onListen);
+  } else {
+    app.listen(PORT, '127.0.0.1', onListen);
+  }
 }
 
 module.exports = app;
