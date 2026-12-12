@@ -47,9 +47,9 @@ function Navbar({ onMenuToggle }) {
         {user && (
           <div className="flex items-center gap-3">
             <div className="hidden sm:flex items-center gap-2">
-              <span className="text-sm font-medium text-slate-700">
+              <Link to="/profile" className="text-sm font-medium text-slate-700 hover:text-indigo-600">
                 {user.name}
-              </span>
+              </Link>
               <Badge variant={roleBadgeVariant} className="capitalize">
                 {user.role}
               </Badge>

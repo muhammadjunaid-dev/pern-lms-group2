@@ -9,6 +9,7 @@ import CourseDetail from './pages/courses/CourseDetail';
 import Dashboard from './pages/Dashboard';
 import CreateCourse from './pages/instructor/CreateCourse';
 import ManageCourses from './pages/instructor/ManageCourses';
+import Profile from './pages/Profile';
 
 function App() {
   return (
@@ -24,6 +25,14 @@ function App() {
             element={
               <ProtectedRoute>
                 <Dashboard />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/profile"
+            element={
+              <ProtectedRoute>
+                <Profile />
               </ProtectedRoute>
             }
           />
