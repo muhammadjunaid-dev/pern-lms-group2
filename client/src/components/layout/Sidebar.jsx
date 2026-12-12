@@ -1,4 +1,13 @@
-import { BookOpen, FolderKanban, LayoutDashboard, PlusCircle, UserRound, X } from 'lucide-react';
+import {
+  BookOpen,
+  FolderKanban,
+  LayoutDashboard,
+  PlusCircle,
+  UserRound,
+  Bell,
+  HelpCircle,
+  X,
+} from 'lucide-react';
 import { NavLink } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 
@@ -6,6 +15,8 @@ const STUDENT_LINKS = [
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, end: true },
   { to: '/profile', label: 'My Profile', icon: UserRound, end: true },
   { to: '/courses', label: 'Course Catalog', icon: BookOpen, end: false },
+  { to: '/notices', label: 'Notice Board', icon: Bell, end: true },
+  { to: '/help', label: 'Help Center', icon: HelpCircle, end: true },
 ];
 
 const INSTRUCTOR_LINKS = [
@@ -14,6 +25,8 @@ const INSTRUCTOR_LINKS = [
   { to: '/instructor/courses', label: 'Manage Courses', icon: FolderKanban, end: true },
   { to: '/instructor/courses/new', label: 'Create Course', icon: PlusCircle, end: true },
   { to: '/courses', label: 'Course Catalog', icon: BookOpen, end: false },
+  { to: '/notices', label: 'Notice Board', icon: Bell, end: true },
+  { to: '/help', label: 'Help Center', icon: HelpCircle, end: true },
 ];
 
 /**
